@@ -1,0 +1,8 @@
+A320, A350, A380, B737, B787: "amvlab 3d Aircraft Models" (logo-free variants), (c) 2026 amvlab
+https://github.com/amvlab/aircraft-models
+Creative Commons Attribution 4.0 International: https://creativecommons.org/licenses/by/4.0/
+Changes: renamed; rescaled, rotated and given a new surface finish at display time.
+
+To use your own model, replace a file here with a .glb of the same name (nose pointing along +X, +Y up).
+Only commit a purchased model to a PRIVATE repository, and check that its licence allows use in a web app:
+files in this folder can be downloaded by visitors.
