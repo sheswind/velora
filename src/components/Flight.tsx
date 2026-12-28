@@ -43,7 +43,7 @@ export default function Flight({ hex }: { hex: string }) {
   useEffect(() => {
     const s = stage.current;
     if (!s) return;
-    const fit = () => { s.pin = pin.current; s.offsetY = cinema ? 0 : innerWidth >= 900 ? -.07 : 0; s.offsetX = !cinema && innerWidth >= 900 ? .17 : 0; s.resize(); };
+    const fit = () => { s.pin = pin.current; s.offsetY = cinema ? 0 : innerWidth >= 900 ? -.07 : .03; s.offsetX = !cinema && innerWidth >= 900 ? .17 : 0; s.resize(); };
     fit(); addEventListener('resize', fit);
     return () => removeEventListener('resize', fit);
   }, [cinema]);
@@ -70,7 +70,7 @@ export default function Flight({ hex }: { hex: string }) {
   const big = (ms: number) => {
     const m = Math.max(0, Math.round(ms / 60000)), h = Math.floor(m / 60);
     const unit = 'ml-1 mr-3 text-[.36em] font-medium tracking-normal text-ivory/80';
-    return <p className="display whitespace-nowrap text-[6rem] !leading-[.95] md:text-[8rem]">{h > 0 && <>{h}<span className={unit}>h</span></>}{h > 0 ? String(m % 60).padStart(2, '0') : m}<span className={unit}>m</span></p>;
+    return <p className="display whitespace-nowrap text-[4.8rem] !leading-[.95] md:text-[8rem]">{h > 0 && <>{h}<span className={unit}>h</span></>}{h > 0 ? String(m % 60).padStart(2, '0') : m}<span className={unit}>m</span></p>;
   };
   const label = 'text-lg font-medium text-ivory/80';
   const hero = !ac ? null : prog && route ? (
@@ -123,24 +123,43 @@ export default function Flight({ hex }: { hex: string }) {
       {ac && !cinema && (
         <div className="absolute inset-0 overflow-y-auto [scrollbar-width:none]" onScroll={e => setFaded(e.currentTarget.scrollTop > 60)}>
           {/* The first screenful is sky, aircraft and the route card; detail scrolls up from below. */}
-          <div className="pointer-events-none h-[max(14rem,calc(100dvh-21.5rem))] min-[900px]:hidden" />
+          <div className="pointer-events-none h-[max(14rem,calc(100dvh-24.5rem))] min-[900px]:hidden" />
           <div className="relative mx-3 mb-4 space-y-3 min-[900px]:absolute min-[900px]:bottom-4 min-[900px]:right-4 min-[900px]:top-24 min-[900px]:m-0 min-[900px]:w-[420px] min-[900px]:overflow-y-auto min-[900px]:[scrollbar-width:none]">
-            <section aria-label="Route" className="glass enter rounded-2xl p-6 pb-5">
-              {route ? (
-                <>
-                  <div className="flex justify-between">
-                    <Link href={`/airports/${route.origin.iata}`} className="display text-[2.6rem]">{route.origin.iata}</Link>
-                    <Link href={`/airports/${route.destination.iata}`} className="display text-[2.6rem]">{route.destination.iata}</Link>
+            <section aria-label="Route" className="pass enter">
+              <div className="px-6 pb-4 pt-5">
+                <div className="flex items-end justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="truncate text-xs font-medium opacity-60">{route?.airline ?? d.meta.owner ?? 'Flight'}</p>
+                    <p className="display text-[3.4rem] !leading-none">{flightNo}</p>
                   </div>
-                  <Progress fraction={prog!.fraction} />
-                  <div className="mt-1 flex justify-between gap-3 text-sm text-ivory/75">
-                    <span>{route.origin.city} {sched?.depActual || sched?.depScheduled ? clock((sched.depActual ?? sched.depScheduled)!, route.origin.tz) : ''}</span>
-                    <span className="text-right">{route.destination.city} {arrival ? `${sched?.arrExpected ? '' : '≈ '}${clock(arrival, route.destination.tz)}` : sched?.arrScheduled ? clock(sched.arrScheduled, route.destination.tz) : ''}</span>
-                  </div>
-                </>
-              ) : <p className="text-sm text-mist">{d.routeSuspect ? 'The route on file does not match where this aircraft is, so it is hidden.' : 'No route is on file for this callsign.'}</p>}
-              <dl className="mt-4 grid grid-cols-3 divide-x divide-white/10 border-t border-white/10 pt-4">
-                {main.map(([k, v, u]) => <div key={k} className="px-3 first:pl-0 last:pr-0"><dt className="text-xs text-mist">{k}</dt><dd className="mt-1 whitespace-nowrap text-xl font-semibold">{v}<span className="ml-1 text-sm font-medium">{u}</span></dd></div>)}
+                  <p className="pb-1 text-right text-xs font-medium opacity-60">{d.meta.model || ac.type || ''}</p>
+                </div>
+                {route ? (
+                  <>
+                    <div className="mt-4 flex items-end justify-between">
+                      <Link href={`/airports/${route.origin.iata}`} className="display text-[2.6rem] !leading-none">{route.origin.iata}</Link>
+                      <Link href={`/airports/${route.destination.iata}`} className="display text-[2.6rem] !leading-none">{route.destination.iata}</Link>
+                    </div>
+                    <Progress fraction={prog!.fraction} />
+                    {/* Each end of the trip reads downwards: time, city, gate. A dash means nobody has said; ≈ is an estimate. */}
+                    <div className="mt-1 grid grid-cols-2 gap-4">
+                      {[
+                        { time: sched?.depActual || sched?.depScheduled ? clock((sched.depActual ?? sched.depScheduled)!, route.origin.tz) : '—', city: route.origin.city, terminal: sched?.terminal, gate: sched?.gate },
+                        { time: sched?.arrExpected ? clock(sched.arrExpected, route.destination.tz) : arrival ? `≈ ${clock(arrival, route.destination.tz)}` : sched?.arrScheduled ? clock(sched.arrScheduled, route.destination.tz) : '—', city: route.destination.city, terminal: sched?.arrTerminal, gate: sched?.arrGate },
+                      ].map((e, i) => (
+                        <div key={i} className={i ? 'text-right' : ''}>
+                          <p className="display whitespace-nowrap text-3xl"><span className="sr-only">{i ? 'Lands' : 'Departs'} </span>{e.time}</p>
+                          <p className="text-sm">{e.city}</p>
+                          <p className="mt-2 text-xs font-medium opacity-60">{e.terminal ? `Terminal ${e.terminal} · ` : ''}Gate</p>
+                          <p className="display text-2xl">{e.gate ?? '—'}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </>
+                ) : <p className="mt-4 text-sm opacity-60">{d.routeSuspect ? 'The route on file does not match where this aircraft is, so it is hidden.' : 'No route is on file for this callsign.'}</p>}
+              </div>
+              <dl className="stub grid grid-cols-3 px-6 py-4">
+                {main.map(([k, v, u]) => <div key={k}><dt className="text-[11px] font-medium opacity-60">{k}</dt><dd className="display whitespace-nowrap text-2xl">{v}<span className="ml-1 text-sm">{u}</span></dd></div>)}
               </dl>
             </section>
 

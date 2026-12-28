@@ -40,3 +40,10 @@ a.row:hover { background: rgb(255 255 255 / .03); }
 .flap { display: inline-block; animation: flap .6s cubic-bezier(.3, .7, .2, 1) both; transform-origin: 50% 0; }
 @keyframes flap { from { transform: rotateX(-90deg); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Route card drawn as a boarding pass: paper stock, punched notches and a tear line above the stub. */
+.pass { color: #14171d; border-radius: 14px; overflow: hidden; }
+.pass > div:first-child { background: radial-gradient(circle 10px at 0 100%, transparent 98%, #f4f0e6) bottom left / 51% 100% no-repeat, radial-gradient(circle 10px at 100% 100%, transparent 98%, #f4f0e6) bottom right / 51% 100% no-repeat; }
+.pass .stub { position: relative; background: radial-gradient(circle 10px at 0 0, transparent 98%, #f4f0e6) top left / 51% 100% no-repeat, radial-gradient(circle 10px at 100% 0, transparent 98%, #f4f0e6) top right / 51% 100% no-repeat; }
+.pass .stub::before { content: ''; position: absolute; top: 0; left: 16px; right: 16px; border-top: 2px dashed rgb(20 23 29 / .25); }
+.pass [role=progressbar] > span:first-child { background: rgb(20 23 29 / .14); }

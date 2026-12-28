@@ -54,3 +54,5 @@ export const recordingJourney = (hex: string, s: State): Journey | null => {
   const r = s.recordings[hex];
   return r && r.points.length > 1 ? { id: `rec-${hex}`, hex, callsign: r.callsign, from: r.from, to: r.to, points: r.points, source: 'Recorded on this device while you were watching' } : null;
 };
+export const getState = () => { load(); return state; };
+export const subscribe = (l: () => void) => { listeners.add(l); return () => { listeners.delete(l); }; };

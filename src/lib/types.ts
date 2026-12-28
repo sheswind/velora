@@ -18,7 +18,7 @@ export type Route = {
   airline?: string; airlineIata?: string; flightNumber?: string;
   origin: Airport; destination: Airport;
 };
-export type Schedule = { depScheduled?: number; depActual?: number; arrScheduled?: number; arrExpected?: number; status?: string };
+export type Schedule = { gate?: string; terminal?: string; arrGate?: string; arrTerminal?: string; depScheduled?: number; depActual?: number; arrScheduled?: number; arrExpected?: number; status?: string };
 export type FlightInfo = {
   schedule?: Schedule | null;
   aircraft: Aircraft | null;

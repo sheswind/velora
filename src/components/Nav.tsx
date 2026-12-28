@@ -15,7 +15,7 @@ export default function Nav() {
   return (
     <nav aria-label="Main" className="glass fixed inset-x-0 bottom-0 z-40 flex justify-around border-x-0 border-b-0 px-1 pt-1 pb-[max(.35rem,env(safe-area-inset-bottom))] md:inset-x-auto md:bottom-auto md:left-4 md:top-1/2 md:w-[76px] md:-translate-y-1/2 md:flex-col md:gap-2 md:rounded-2xl md:border md:p-1.5">
       {items.map(([href, label, d]) => {
-        const on = href === '/' ? path === '/' : path.startsWith(href) || (href === '/following' && path === '/passport');
+        const on = href === '/' ? path === '/' : path.startsWith(href) || (href === '/following' && path === '/passport') || (href === '/profile' && /^\/(account|privacy|terms)/.test(path));
         return (
           <Link key={href} href={href} aria-current={on ? 'page' : undefined} className={`flex min-w-14 flex-col items-center gap-1 rounded-lg px-2 py-2 text-[11px] font-medium md:py-3 ${on ? 'text-ivory' : 'text-mist hover:text-ivory'}`}>
             <svg viewBox="0 0 24 24" className={`size-5 ${on ? 'text-amber' : ''}`} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={d} /></svg>

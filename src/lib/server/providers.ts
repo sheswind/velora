@@ -188,7 +188,7 @@ export const flightSchedule = (number: string, from: string, to: string, callsig
   const by = callsign && /[A-Z]$/i.test(number) ? `callsign/${encodeURIComponent(callsign)}` : `number/${encodeURIComponent(number)}`;
   const j = await aerodatabox(`/flights/${by}`);
   type T = { utc?: string };
-  type Leg = { airport?: { iata?: string }; scheduledTime?: T; revisedTime?: T; predictedTime?: T; runwayTime?: T };
+  type Leg = { airport?: { iata?: string }; scheduledTime?: T; revisedTime?: T; predictedTime?: T; runwayTime?: T; gate?: string; terminal?: string };
   const time = (s?: T) => s?.utc ? Date.parse(s.utc.replace(' ', 'T')) : undefined;
   const near = ((j ?? []) as { status?: string; departure?: Leg; arrival?: Leg }[])
     .filter(f => f.departure?.airport?.iata === from && f.arrival?.airport?.iata === to)
@@ -196,7 +196,7 @@ export const flightSchedule = (number: string, from: string, to: string, callsig
     .sort((a, b) => a.gap - b.gap)[0];
   if (!near || near.gap > 20 * 3600_000) return null;
   const { departure: d, arrival: a, status } = near.f;
-  return { status, depScheduled: time(d?.scheduledTime), depActual: time(d?.runwayTime) ?? time(d?.revisedTime), arrScheduled: time(a?.scheduledTime), arrExpected: time(a?.predictedTime) ?? time(a?.revisedTime) };
+  return { status, depScheduled: time(d?.scheduledTime), depActual: time(d?.runwayTime) ?? time(d?.revisedTime), arrScheduled: time(a?.scheduledTime), arrExpected: time(a?.predictedTime) ?? time(a?.revisedTime), gate: d?.gate, terminal: d?.terminal, arrGate: a?.gate, arrTerminal: a?.terminal };
 });
 
 /* ---------- History (OpenSky) ---------- */
