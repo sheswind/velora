@@ -10,6 +10,7 @@ import type { PastFlight } from '@/lib/server/providers';
 import { familyOf } from '@/lib/client/aircraft';
 import { phase, progress } from '@/lib/geo';
 import { altitude, climb, clock, distance, duration, speed } from '@/lib/format';
+import Photo from './Photo';
 import { FollowButton, Progress, SourceBadge, Unavailable } from './ui';
 
 export default function Flight({ hex }: { hex: string }) {
@@ -155,6 +156,7 @@ export default function Flight({ hex }: { hex: string }) {
             })()}
 
             <section aria-label="Aircraft" className="glass rounded-2xl p-6">
+              {!sim && <Photo hex={hex} />}
               <p className="eyebrow mb-3">{route?.airline ?? d.meta.owner ?? 'Aircraft'} · {flightNo}</p>
               <dl className="space-y-2 text-sm">
                 {[['Status', flightPhase], ['Aircraft', d.meta.model || ac.desc || ac.type || 'Not reported'], ['Registration', d.meta.reg || ac.reg || 'Not reported'], ['ICAO address', hex.toUpperCase()], ['Callsign', ac.callsign || '—'], ...(prog ? [['Flown', distance(prog.done, prefs.units)], ['To go', distance(prog.left, prefs.units)]] : []), ['Position report', now ? `${Math.max(0, Math.round((now - ac.seen) / 1000))}s ago` : '—']].map(([k, v]) => (

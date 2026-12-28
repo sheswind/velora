@@ -183,8 +183,10 @@ export const schedule = (icao: string) => cached(`sched:${icao}`, 30 * 60_000, a
 });
 
 /** Timetable for one flight number, matched to the airports it is flying between. */
-export const flightSchedule = (number: string, from: string, to: string): Promise<Schedule | null> => cached(`fs:${number}:${from}:${to}`, 15 * 60_000, async () => {
-  const j = await aerodatabox(`/flights/number/${encodeURIComponent(number)}`);
+export const flightSchedule = (number: string, from: string, to: string, callsign = ''): Promise<Schedule | null> => cached(`fs:${number}:${callsign}:${from}:${to}`, 15 * 60_000, async () => {
+  // A number ending in a letter (EK3Q) is only a radio callsign in disguise, so search by callsign instead.
+  const by = callsign && /[A-Z]$/i.test(number) ? `callsign/${encodeURIComponent(callsign)}` : `number/${encodeURIComponent(number)}`;
+  const j = await aerodatabox(`/flights/${by}`);
   type T = { utc?: string };
   type Leg = { airport?: { iata?: string }; scheduledTime?: T; revisedTime?: T; predictedTime?: T; runwayTime?: T };
   const time = (s?: T) => s?.utc ? Date.parse(s.utc.replace(' ', 'T')) : undefined;

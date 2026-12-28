@@ -15,7 +15,7 @@ export async function GET(req: Request, ctx: { params: Promise<{ hex: string }> 
     ]);
     const suspect = !!(aircraft && route && !routePlausible(aircraft, route.origin, route.destination));
     const schedule = hasSchedules() && !suspect && route?.flightNumber
-      ? await flightSchedule(route.flightNumber, route.origin.iata, route.destination.iata).catch(() => null) : null;
+      ? await flightSchedule(route.flightNumber, route.origin.iata, route.destination.iata, aircraft!.callsign).catch(() => null) : null;
     return Response.json({ schedule, aircraft, route: suspect ? null : route, routeSuspect: suspect, meta, source: live.source } satisfies FlightInfo, { headers: { 'cache-control': 'public, s-maxage=4, stale-while-revalidate=8' } });
   } catch { return Response.json({ error: 'Flight data is unavailable right now.' }, { status: 502 }); }
 }

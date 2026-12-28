@@ -22,7 +22,7 @@ body {
 .eyebrow { font-size: .8rem; font-weight: 500; color: var(--color-mist); }
 .display { font-family: var(--font-display); font-weight: 600; line-height: 1.02; }
 .orb { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; flex: none; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: 0 1rem; border-radius: 10px; font-size: .875rem; font-weight: 500; border: 1px solid rgb(255 255 255 / .14); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: 0 1rem; border-radius: 10px; font-size: .875rem; font-weight: 500; border: 1px solid rgb(255 255 255 / .14); background: rgb(18 22 30 / .94); }
 .btn:hover { border-color: rgb(255 255 255 / .34); }
 .btn:active { opacity: .7; }
 .btn-amber { background: var(--color-amber); color: #15100a; border-color: transparent; font-weight: 600; }
