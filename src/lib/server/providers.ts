@@ -71,7 +71,7 @@ export const region = (lat: number, lon: number, nm: number): Promise<Feed> =>
 export const hasOpenSky = () => !!(process.env.OPENSKY_CLIENT_ID && process.env.OPENSKY_CLIENT_SECRET);
 const token = () => cached('opensky-token', 25 * 60_000, async () => {
   const res = await fetch(OPENSKY_AUTH, {
-    method: 'POST', cache: 'no-store', signal: AbortSignal.timeout(9000),
+    method: 'POST', cache: 'no-store', signal: AbortSignal.timeout(3500),
     body: new URLSearchParams({ grant_type: 'client_credentials', client_id: process.env.OPENSKY_CLIENT_ID!, client_secret: process.env.OPENSKY_CLIENT_SECRET! }),
   });
   if (!res.ok) throw new Error(`OpenSky sign-in failed (${res.status})`);
@@ -162,10 +162,16 @@ export const metar = (icao: string): Promise<Metar | null> => cached(`metar:${ic
 });
 
 /* ---------- Schedules (optional, keyed) ---------- */
-export const hasSchedules = () => !!process.env.AERODATABOX_RAPIDAPI_KEY;
+export const hasSchedules = () => !!(process.env.AERODATABOX_APIMARKET_KEY || process.env.AERODATABOX_RAPIDAPI_KEY);
+/** AeroDataBox is sold through two marketplaces, each with its own address and key header. */
+function aerodatabox(path: string) {
+  const market = process.env.AERODATABOX_APIMARKET_KEY?.trim();
+  return market
+    ? getJson(`https://prod.api.market/api/v1/aedbx/aerodatabox${path}`, { headers: { 'x-api-market-key': market } })
+    : getJson(`https://aerodatabox.p.rapidapi.com${path}`, { headers: { 'x-rapidapi-key': process.env.AERODATABOX_RAPIDAPI_KEY!, 'x-rapidapi-host': 'aerodatabox.p.rapidapi.com' } });
+}
 export const schedule = (icao: string) => cached(`sched:${icao}`, 30 * 60_000, async () => {
-  const j = await getJson(`https://aerodatabox.p.rapidapi.com/flights/airports/Icao/${icao}?offsetMinutes=-60&durationMinutes=480&withLeg=false&direction=Both&withCancelled=true&withCodeshared=false`,
-    { headers: { 'x-rapidapi-key': process.env.AERODATABOX_RAPIDAPI_KEY!, 'x-rapidapi-host': 'aerodatabox.p.rapidapi.com' } });
+  const j = await aerodatabox(`/flights/airports/Icao/${icao}?offsetMinutes=-60&durationMinutes=480&withLeg=false&direction=Both&withCancelled=true&withCodeshared=false`);
   const time = (s?: { utc?: string }) => s?.utc ? Date.parse(s.utc.replace(' ', 'T')) : undefined;
   type F = { number: string; status?: string; airline?: { name?: string }; aircraft?: { model?: string }; movement: { airport?: { iata?: string; name?: string }; scheduledTime?: { utc: string }; revisedTime?: { utc: string }; gate?: string; terminal?: string } };
   const row = (f: F): BoardRow => ({
@@ -178,8 +184,7 @@ export const schedule = (icao: string) => cached(`sched:${icao}`, 30 * 60_000, a
 
 /** Timetable for one flight number, matched to the airports it is flying between. */
 export const flightSchedule = (number: string, from: string, to: string): Promise<Schedule | null> => cached(`fs:${number}:${from}:${to}`, 15 * 60_000, async () => {
-  const j = await getJson(`https://aerodatabox.p.rapidapi.com/flights/number/${encodeURIComponent(number)}`,
-    { headers: { 'x-rapidapi-key': process.env.AERODATABOX_RAPIDAPI_KEY!, 'x-rapidapi-host': 'aerodatabox.p.rapidapi.com' } });
+  const j = await aerodatabox(`/flights/number/${encodeURIComponent(number)}`);
   type T = { utc?: string };
   type Leg = { airport?: { iata?: string }; scheduledTime?: T; revisedTime?: T; predictedTime?: T; runwayTime?: T };
   const time = (s?: T) => s?.utc ? Date.parse(s.utc.replace(' ', 'T')) : undefined;

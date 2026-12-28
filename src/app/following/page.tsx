@@ -14,7 +14,7 @@ function Card({ f }: { f: Followed }) {
   const { data, error } = usePoll<FlightInfo>(f.hex, async s => f.hex.startsWith('sim') ? simFlight(f.hex) : api(`/api/flight/${f.hex}`, s), 20000);
   const a = data?.aircraft, r = data?.route, p = a && r ? progress(a, r) : null;
   return (
-    <article className="glass enter rounded-[28px] p-5">
+    <article className="glass enter rounded-2xl p-5">
       <Link href={`/flight/${f.hex}`} className="block">
         <p className="eyebrow">{f.hex.startsWith('sim') ? 'Simulated' : r?.airline ?? f.reg ?? 'Aircraft'}</p>
         <p className="display text-4xl">{r?.flightNumber ?? (f.callsign || f.hex.toUpperCase())}</p>
@@ -29,7 +29,7 @@ function Card({ f }: { f: Followed }) {
 export default function Page() {
   const { following } = useStore();
   return (
-    <Shell eyebrow="Your sky" title="Following">
+    <Shell eyebrow="" title="Following">
       {following.length ? <div className="grid gap-4 lg:grid-cols-2">{following.map(f => <Card key={f.hex} f={f} />)}</div>
         : <div><p className="max-w-md text-mist">Follow a flight and it stays here with live status. Aircraft are followed by their airframe, so you keep them across legs.</p><Link href="/search" className="btn btn-amber mt-5">Find a flight</Link></div>}
       <Link href="/passport" className="row mt-10 justify-between"><span className="display text-3xl">My Passport</span><span className="text-amber">→</span></Link>

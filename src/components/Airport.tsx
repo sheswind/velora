@@ -36,8 +36,8 @@ export default function AirportPage({ code }: { code: string }) {
   return (
     <Shell eyebrow={`${a.iata} · ${a.icao} · ${a.city}, ${a.country}`} title={a.name}>
       <div className="mb-6 grid gap-3 sm:grid-cols-3">
-        <div className="glass rounded-3xl p-5"><p className="eyebrow">Local time</p><p className="display text-5xl">{now ? clock(now, a.tz) : '—'}</p><p className="text-xs text-mist">{a.tz.replace('_', ' ')}</p></div>
-        <div className="glass rounded-3xl p-5 sm:col-span-2">
+        <div className="glass rounded-2xl p-5"><p className="eyebrow">Local time</p><p className="display text-5xl">{now ? clock(now, a.tz) : '—'}</p><p className="text-xs text-mist">{a.tz.replace('_', ' ')}</p></div>
+        <div className="glass rounded-2xl p-5 sm:col-span-2">
           <p className="eyebrow">Weather · METAR {m?.category && <span className="text-amber">· {m.category}</span>}</p>
           {m ? <><p className="display text-4xl">{m.tempC != null ? `${Math.round(m.tempC)}°C` : '—'} <span className="text-2xl text-mist">wind {typeof m.windDir === 'number' ? `${m.windDir}°` : m.windDir ?? '—'} at {m.windKt ?? '—'} kt · vis {m.visibility ?? '—'} sm</span></p><p className="mt-1 break-words font-mono text-[11px] text-mist">{m.raw}</p></>
             : <p className="mt-2 text-sm text-mist">No report available for this station right now.</p>}

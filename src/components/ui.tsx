@@ -16,7 +16,7 @@ export function SourceBadge({ demo, source, error, note }: { demo?: boolean; sou
 }
 export function Unavailable({ message, retry, demo = true }: { message: string; retry?: () => void; demo?: boolean }) {
   return (
-    <div className="glass enter rounded-3xl p-6" role="alert">
+    <div className="glass enter rounded-2xl p-6" role="alert">
       <p className="display text-3xl">No signal</p>
       <p className="mt-2 text-sm text-mist">{message} VÉLORA never fills the gap with invented positions.</p>
       <div className="mt-4 flex flex-wrap gap-2">
@@ -36,8 +36,8 @@ export function Progress({ fraction, from, to }: { fraction: number; from?: stri
     <div>
       <div role="progressbar" aria-label="Route progress" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100} className="relative h-7">
         <span className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-white/15" />
-        <span className="absolute left-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-amber shadow-[0_0_12px_#ffb765] transition-[width] duration-1000" style={{ width: `${pct}%` }} />
-        <span className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 transition-[left] duration-1000" style={{ left: `${pct}%` }}><Plane className="size-6 rotate-90 text-amber drop-shadow-[0_0_8px_#ffb765]" /></span>
+        <span className="absolute left-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-amber transition-[width] duration-1000" style={{ width: `${pct}%` }} />
+        <span className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 transition-[left] duration-1000" style={{ left: `${pct}%` }}><Plane className="size-6 rotate-90 text-amber" /></span>
       </div>
       {from && <div className="flex justify-between text-[11px] text-mist"><span>{from}</span><span>{Math.round(pct)}%</span><span>{to}</span></div>}
     </div>

@@ -95,7 +95,7 @@ export default function Flight({ hex }: { hex: string }) {
       <div className="absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-2 p-4 pt-[max(.9rem,env(safe-area-inset-top))]">
         {cinema ? <button aria-label="Exit cinema" className="glass orb text-lg" onClick={() => setCinema(false)}>✕</button>
           : <Link aria-label="Back to globe" href="/" className="glass orb"><svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14 5l-7 7 7 7" /></svg></Link>}
-        <p role="status" className="glass flex min-h-[52px] min-w-44 items-center justify-center gap-2.5 rounded-full px-6 text-base font-semibold"><i className={`size-2.5 rounded-full shadow-[0_0_10px_currentColor] ${pill[1]}`} />{pill[0]}</p>
+        <p role="status" className="glass flex min-h-11 min-w-40 items-center justify-center gap-2.5 rounded-xl px-6 text-base font-semibold"><i className={`size-2.5 rounded-full ${pill[1]}`} />{pill[0]}</p>
         <button aria-label="Share this flight" className="glass orb" onClick={share}><svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M12 15V4M8 7l4-4 4 4M7 11H5v10h14V11h-2" /></svg></button>
       </div>
 
@@ -104,7 +104,7 @@ export default function Flight({ hex }: { hex: string }) {
       {!ac && (
         <div className="absolute inset-x-4 top-1/3 mx-auto max-w-md">
           {info.error ? <Unavailable message={info.error} retry={info.retry} demo={false} />
-            : lost ? <div className="glass rounded-3xl p-6"><p className="display text-3xl">Not broadcasting</p><p className="mt-2 text-sm text-mist">This aircraft is on the ground, out of receiver range or switched off. Past journeys may be in Replay.</p><Link href="/replay" className="btn mt-4">Open Replay</Link></div>
+            : lost ? <div className="glass rounded-2xl p-6"><p className="display text-3xl">Not broadcasting</p><p className="mt-2 text-sm text-mist">This aircraft is on the ground, out of receiver range or switched off. Past journeys may be in Replay.</p><Link href="/replay" className="btn mt-4">Open Replay</Link></div>
               : <div aria-busy="true"><div className="shimmer h-8 w-40" /><div className="shimmer mt-3 h-20 w-full" /></div>}
         </div>
       )}
@@ -124,7 +124,7 @@ export default function Flight({ hex }: { hex: string }) {
           {/* The first screenful is sky, aircraft and the route card; detail scrolls up from below. */}
           <div className="pointer-events-none h-[max(14rem,calc(100dvh-21.5rem))] min-[900px]:hidden" />
           <div className="relative mx-3 mb-4 space-y-3 min-[900px]:absolute min-[900px]:bottom-4 min-[900px]:right-4 min-[900px]:top-24 min-[900px]:m-0 min-[900px]:w-[420px] min-[900px]:overflow-y-auto min-[900px]:[scrollbar-width:none]">
-            <section aria-label="Route" className="glass enter rounded-[34px] p-6 pb-5">
+            <section aria-label="Route" className="glass enter rounded-2xl p-6 pb-5">
               {route ? (
                 <>
                   <div className="flex justify-between">
@@ -144,7 +144,7 @@ export default function Flight({ hex }: { hex: string }) {
             </section>
 
             <div className="grid grid-cols-2 gap-3">
-              {stats.map(([k, v, u]) => <div key={k} className="glass rounded-[26px] p-5"><p className="text-xs text-mist">{k}</p><p className="display mt-1 text-3xl">{v}<span className="ml-1 text-sm font-medium text-mist">{u}</span></p></div>)}
+              {stats.map(([k, v, u]) => <div key={k} className="glass rounded-2xl p-5"><p className="text-xs text-mist">{k}</p><p className="display mt-1 text-3xl">{v}<span className="ml-1 text-sm font-medium text-mist">{u}</span></p></div>)}
             </div>
             <button className="btn btn-amber !min-h-14 w-full !text-base" onClick={() => setCinema(true)}>Enter Flight Cinema</button>
 
@@ -154,7 +154,7 @@ export default function Flight({ hex }: { hex: string }) {
               return <button className="btn !min-h-14 w-full !text-base" disabled={saved} onClick={() => addTrip({ date, flight: flightNo, from: stop(route.origin), to: stop(route.destination), aircraft: d.meta.model || ac.type || '', seat: '', hex })}>{saved ? '✓ In your Passport' : 'I’m on this flight · add to Passport'}</button>;
             })()}
 
-            <section aria-label="Aircraft" className="glass rounded-[30px] p-6">
+            <section aria-label="Aircraft" className="glass rounded-2xl p-6">
               <p className="eyebrow mb-3">{route?.airline ?? d.meta.owner ?? 'Aircraft'} · {flightNo}</p>
               <dl className="space-y-2 text-sm">
                 {[['Status', flightPhase], ['Aircraft', d.meta.model || ac.desc || ac.type || 'Not reported'], ['Registration', d.meta.reg || ac.reg || 'Not reported'], ['ICAO address', hex.toUpperCase()], ['Callsign', ac.callsign || '—'], ...(prog ? [['Flown', distance(prog.done, prefs.units)], ['To go', distance(prog.left, prefs.units)]] : []), ['Position report', now ? `${Math.max(0, Math.round((now - ac.seen) / 1000))}s ago` : '—']].map(([k, v]) => (

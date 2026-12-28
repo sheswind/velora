@@ -64,13 +64,13 @@ export default function Page() {
   );
 
   return (
-    <Shell eyebrow="Your journeys" title="Passport">
+    <Shell eyebrow="" title="Passport">
       <dl className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-5">
-        {stats.map(([k, v], i) => <div key={k} className={`glass rounded-3xl p-4 ${i === 0 ? 'col-span-2 sm:col-span-1' : ''}`}><dt className="eyebrow">{k}</dt><dd className="display mt-1 text-3xl">{v}</dd></div>)}
+        {stats.map(([k, v], i) => <div key={k} className={`glass rounded-2xl p-4 ${i === 0 ? 'col-span-2 sm:col-span-1' : ''}`}><dt className="eyebrow">{k}</dt><dd className="display mt-1 text-3xl">{v}</dd></div>)}
       </dl>
       <RouteGlobe trips={trips} />
 
-      <form onSubmit={save} className="glass mt-6 rounded-[30px] p-5">
+      <form onSubmit={save} className="glass mt-6 rounded-2xl p-5">
         <h2 className="display mb-3 text-2xl">Add a flight</h2>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
           {field('from', 'From', { placeholder: 'KUL', required: true, maxLength: 4, autoCapitalize: 'characters' })}

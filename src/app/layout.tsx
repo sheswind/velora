@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from 'next';
-import '@fontsource-variable/manrope';
-import '@fontsource-variable/inter-tight';
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '@fontsource/barlow-semi-condensed/500.css';
+import '@fontsource/barlow-semi-condensed/600.css';
 import './globals.css';
 import Nav from '@/components/Nav';
 

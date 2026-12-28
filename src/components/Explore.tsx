@@ -77,11 +77,10 @@ export default function Explore() {
       <header className="pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b from-ink/80 to-transparent p-4 pt-[max(1rem,env(safe-area-inset-top))] md:pl-28 md:pt-6">
         <div className="flex items-start justify-between gap-3">
           <div className="enter">
-            <p className="display !font-light text-3xl !tracking-[.28em] md:text-4xl">VÉLORA</p>
-            <p className="eyebrow mt-1">The living sky</p>
+            <p className="display text-2xl tracking-[.14em]">VÉLORA</p>
           </div>
           <div className="enter text-right">
-            <p className="display text-4xl md:text-5xl">{fleet.length ? fleet.length.toLocaleString('en-US') : '—'}</p>
+            <p className="display text-2xl">{fleet.length ? fleet.length.toLocaleString('en-US') : '—'}</p>
             <p className="eyebrow">aircraft in view</p>
           </div>
         </div>
@@ -100,7 +99,7 @@ export default function Explore() {
         )}
 
         {pick?.kind === 'aircraft' && selected && (
-          <section aria-label="Selected flight" className="glass enter ml-auto max-w-md rounded-[28px] p-5">
+          <section aria-label="Selected flight" className="glass enter ml-auto max-w-md rounded-2xl p-5">
             <div className="flex items-start justify-between">
               <div>
                 <p className="eyebrow">{route?.airline ?? (selected.desc || selected.type || 'Aircraft')}</p>
@@ -124,7 +123,7 @@ export default function Explore() {
         )}
 
         {pick?.kind === 'airport' && (
-          <section aria-label="Selected airport" className="glass enter ml-auto max-w-md rounded-[28px] p-5">
+          <section aria-label="Selected airport" className="glass enter ml-auto max-w-md rounded-2xl p-5">
             <div className="flex justify-between"><p className="eyebrow">{pick.airport.iata} · {pick.airport.icao}</p><button aria-label="Close" className="btn !min-h-9 !px-3" onClick={() => setPick(null)}>✕</button></div>
             <p className="display text-3xl">{pick.airport.name}</p>
             <p className="mt-1 text-sm text-mist">{pick.airport.city}, {pick.airport.country}</p>

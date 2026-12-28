@@ -105,17 +105,17 @@ export default function Replay({ id }: { id: string }) {
         <div className="absolute inset-x-4 top-1/3 mx-auto max-w-md">
           {remote.error ? <Unavailable message={remote.error} retry={remote.retry} demo={false} />
             : kind === 'os' ? <div className="shimmer h-24" aria-busy="true" />
-              : <div className="glass rounded-3xl p-6"><p className="display text-3xl">Nothing recorded</p><p className="mt-2 text-sm text-mist">This journey is not on this device.</p></div>}
+              : <div className="glass rounded-2xl p-6"><p className="display text-3xl">Nothing recorded</p><p className="mt-2 text-sm text-mist">This journey is not on this device.</p></div>}
         </div>
       )}
 
       {journey && now && chart && (
-        <section aria-label="Playback" className="glass enter absolute inset-x-2 bottom-2 mx-auto max-w-4xl rounded-[30px] p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+        <section aria-label="Playback" className="glass enter absolute inset-x-2 bottom-2 mx-auto max-w-4xl rounded-2xl p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
           <div className="flex items-end justify-between gap-3">
-            <div><p className="eyebrow !text-amber">{current?.name}</p><p className="display text-5xl">{duration(f * span)}</p><p className="text-xs text-mist">of {duration(span)} · {distance(km, prefs.units)}</p></div>
+            <div><p className="eyebrow">{current?.name}</p><p className="display text-5xl">{duration(f * span)}</p><p className="text-xs text-mist">of {duration(span)} · {distance(km, prefs.units)}</p></div>
             <dl className="flex gap-5 text-right">
               <div><dt className="eyebrow">Altitude</dt><dd className="display text-2xl">{altitude(now.alt, prefs.units).join(' ')}</dd></div>
-              <div><dt className="eyebrow !text-sky">Speed</dt><dd className="display text-2xl">{speed(now.gs, prefs.units).join(' ')}</dd></div>
+              <div><dt className="eyebrow">Speed</dt><dd className="display text-2xl">{speed(now.gs, prefs.units).join(' ')}</dd></div>
             </dl>
           </div>
           <div className="relative mt-3 h-20">

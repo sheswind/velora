@@ -35,7 +35,8 @@ vW=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*v
 
 export function earthMaterial(sun: THREE.Vector3, detail = 0) {
   const loader = new THREE.TextureLoader();
-  const tex = (f: string) => { const t = loader.load(`/textures/${f}`); t.anisotropy = 8; return t; };
+  const small = Math.min(screen.width, screen.height) < 700 ? '-2k' : '';
+  const tex = (f: string) => { const t = loader.load(`/textures/${f.replace('.jpg', `${small}.jpg`)}`); t.anisotropy = 8; return t; };
   return new THREE.ShaderMaterial({
     uniforms: { lin: { value: 0 }, day: { value: tex('earth-blue-marble.jpg') }, night: { value: tex('earth-night.jpg') }, water: { value: tex('earth-water.png') }, sun: { value: sun }, detail: { value: detail } },
     vertexShader: VERT,

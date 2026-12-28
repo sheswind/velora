@@ -18,7 +18,8 @@ No keys are required. Node 20.9 or newer.
 | Variable | Where | What it adds |
 |---|---|---|
 | `OPENSKY_CLIENT_ID`, `OPENSKY_CLIENT_SECRET` | opensky-network.org → Account → API client | Worldwide snapshot, completed flights, recorded tracks |
-| `AERODATABOX_RAPIDAPI_KEY` | RapidAPI → AeroDataBox | Scheduled boards with gates and delays |
+| `AERODATABOX_APIMARKET_KEY` | API.market → AeroDataBox | Scheduled boards with gates and delays |
+| `AERODATABOX_RAPIDAPI_KEY` | RapidAPI → AeroDataBox | Same, if you subscribe through RapidAPI instead |
 
 Put them in `.env.local` locally. Never prefix them with `NEXT_PUBLIC_`.
 

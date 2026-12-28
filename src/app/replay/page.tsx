@@ -5,7 +5,7 @@ import { useStore } from '@/lib/client/store';
 export default function Page() {
   const list = Object.entries(useStore().recordings).filter(([, r]) => r.points.length > 1);
   return (
-    <Shell eyebrow="Journey replay" title="Fly it again">
+    <Shell eyebrow="" title="Replay">
       {list.map(([hex, r]) => (
         <Link key={hex} href={`/replay/rec-${hex}`} className="row justify-between">
           <span><span className="display text-3xl">{r.callsign || hex.toUpperCase()}</span><span className="block text-xs text-mist">{r.from ?? '····'} → {r.to ?? '····'} · recorded on this device</span></span>

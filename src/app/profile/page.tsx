@@ -15,7 +15,7 @@ export default function Page() {
   const s = useStore();
   const h = usePoll<{ opensky: boolean; schedules: boolean }>('h', sig => api('/api/health', sig), 0);
   return (
-    <Shell eyebrow="Preferences" title="Profile">
+    <Shell eyebrow="" title="Profile">
       <div className="max-w-2xl">
         <Toggle label="Metric units" hint="Metres, km/h and kilometres" on={s.units === 'metric'} set={v => update(() => ({ units: v ? 'metric' : 'aviation' }))} />
         <Toggle label="Cinematic motion" hint="Camera drift, sway and globe rotation" on={s.motion} set={v => update(() => ({ motion: v }))} />

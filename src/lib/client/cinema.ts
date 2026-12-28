@@ -76,7 +76,7 @@ export class Cinema {
 
   constructor(private el: HTMLElement) {
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, logarithmicDepthBuffer: false, powerPreference: 'high-performance' });
-    this.renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+    this.renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
     el.appendChild(this.renderer.domElement);
     this.clouds = cloudShell(ER * 1.0035, this.sun);
     this.planet.add(new THREE.Mesh(sphere(ER, 256, 128), earthMaterial(this.sun, 1)), this.clouds, atmosphere(ER * 1.06, this.sun, true));
@@ -85,10 +85,11 @@ export class Cinema {
     this.scene.add(this.dashes, this.marker, stars(700, 900), this.world, this.craft.group, this.light, new THREE.HemisphereLight(0x8d9fd6, 0x2a1a14, .35), rim(0xffa866, 1.6, -4, -.5, -8), rim(0x8fb4ff, .5, 8, 2, 3), sky(850));
     this.scene.environment = environment(this.renderer);
     this.planet.traverse(o => { const u = ((o as THREE.Mesh).material as THREE.ShaderMaterial | undefined)?.uniforms; if (u?.lin) u.lin.value = 1; });
-    const target = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 });
+    const target = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 2 });
     this.composer = new EffectComposer(this.renderer, target);
     this.composer.addPass(new RenderPass(this.scene, this.camera));
-    this.composer.addPass(new UnrealBloomPass(new THREE.Vector2(256, 256), .42, .45, .82));
+    // Bloom is costly on phones, so only larger screens get it, and gently.
+    if (Math.min(screen.width, screen.height) >= 700) this.composer.addPass(new UnrealBloomPass(new THREE.Vector2(256, 256), .25, .4, .85));
     this.composer.addPass(new OutputPass());
     const c = this.renderer.domElement;
     c.style.touchAction = 'none';

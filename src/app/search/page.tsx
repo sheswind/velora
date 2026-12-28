@@ -21,7 +21,7 @@ export default function Page() {
   }, 0);
   const d = res.data;
   return (
-    <Shell eyebrow="Flight intelligence" title="Find anything">
+    <Shell eyebrow="" title="Search">
       <label className="sr-only" htmlFor="q">Search flights, airlines, registrations, aircraft types or airports</label>
       <input id="q" type="search" autoComplete="off" className="field glass" placeholder="BA11 · 9M-MAB · A388 · Kuala Lumpur" value={text} onChange={e => setText(e.target.value)} />
       {q.length < 2 && (

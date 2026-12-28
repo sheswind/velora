@@ -13,7 +13,7 @@ export default function Page() {
   const now = useNow(20000);
   const found = usePoll<Airport[]>(q.length > 1 ? `q=${encodeURIComponent(q)}` : `codes=${airports.join(',')}`, s => api(`/api/airports?${q.length > 1 ? `q=${encodeURIComponent(q)}` : `codes=${airports.join(',')}`}`, s), 0);
   return (
-    <Shell eyebrow="Terminals of the world" title="Airports">
+    <Shell eyebrow="" title="Airports">
       <label className="sr-only" htmlFor="a">Search airports</label>
       <input id="a" type="search" className="field glass mb-6" placeholder="City, name, IATA or ICAO" value={q} onChange={e => setQ(e.target.value)} />
       {found.data?.map(a => (

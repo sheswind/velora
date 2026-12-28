@@ -53,7 +53,7 @@ export class Globe {
 
   constructor(private el: HTMLElement) {
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-    this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    this.renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
     el.appendChild(this.renderer.domElement);
     this.scene.add(stars(), new THREE.Mesh(sphere(1), earthMaterial(this.sun)), atmosphere(1.14, this.sun), this.borders, this.route);
     this.planes = new THREE.InstancedMesh(planeShape(), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, transparent: true, opacity: .96 }), MAX);
@@ -87,7 +87,7 @@ export class Globe {
   }
 
   private async loadBorders() {
-    const topo = (await import('world-atlas/countries-50m.json')).default as never as Parameters<typeof mesh>[0] & { objects: { countries: Parameters<typeof mesh>[1] } };
+    const topo = (Math.min(screen.width, screen.height) < 700 ? await import('world-atlas/countries-110m.json') : await import('world-atlas/countries-50m.json')).default as never as Parameters<typeof mesh>[0] & { objects: { countries: Parameters<typeof mesh>[1] } };
     const lines = mesh(topo, topo.objects.countries);
     const p: number[] = [];
     for (const line of lines.coordinates) for (let i = 1; i < line.length; i++) {
