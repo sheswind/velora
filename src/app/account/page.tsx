@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useState } from 'react';
+import MyAccount from '@/components/MyAccount';
 import Shell from '@/components/Shell';
 import { deleteAccount, signOut, supabase, useAccount } from '@/lib/client/account';
 
@@ -22,23 +23,18 @@ export default function Page() {
   }
 
   return (
-    <Shell eyebrow="" title="Account">
+    <Shell eyebrow="" title={user ? 'My account' : 'Account'}>
       <div className="max-w-md">
         {!supabase ? <p className="text-mist">Accounts are not set up on this site yet. Your Passport stays on this device.</p>
           : !ready ? <div className="shimmer h-40" aria-busy="true" />
-          : user ? (
-            <>
-              <p className="text-mist">Signed in as</p>
-              <p className="display break-all text-2xl">{user.email}</p>
-              <p className="mt-2 text-sm text-mist" role="status">{sync === 'saving' ? 'Saving…' : sync === 'error' ? 'Could not reach your account. Changes are kept on this device for now.' : 'Your Passport, followed flights and airports are saved to your account.'}</p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <Link href="/passport" className="btn btn-amber">Open Passport</Link>
-                <button className="btn" onClick={signOut}>Sign out</button>
-              </div>
+          : user ? <><MyAccount user={user} sync={sync} />
               <div className="hairline my-8" />
-              <button className="btn" onClick={async () => { if (confirm('Permanently delete your account and everything saved in it? This cannot be undone.')) setError(await deleteAccount() ?? ''); }}>Delete account</button>
+              <div className="flex flex-wrap gap-3">
+                <button className="btn" onClick={signOut}>Sign out</button>
+                <button className="btn" onClick={async () => { if (confirm('Permanently delete your account and everything saved in it? This cannot be undone.')) setError(await deleteAccount() ?? ''); }}>Delete account</button>
+              </div>
             </>
-          ) : (
+          : (
             <form onSubmit={submit} className="space-y-4">
               <p className="text-mist">{mode === 'up' ? 'Create an account to keep your Passport on every device.' : 'Welcome back.'}</p>
               <label className="block text-sm">Email<input name="email" type="email" required autoComplete="email" className="field glass mt-1" /></label>

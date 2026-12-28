@@ -5,13 +5,15 @@ import type { Journey, TrackPoint } from '../types';
 export type Followed = { hex: string; callsign: string; reg?: string; added: number };
 export type Stop = { iata: string; city: string; country: string; lat: number; lon: number };
 export type Trip = { id: string; date: string; from: Stop; to: Stop; flight: string; aircraft: string; seat: string; hex?: string };
+export type Me = { name?: string; avatar?: string };
 export type State = {
+  me: Me;
   trips: Trip[];
   following: Followed[]; airports: string[];
   units: 'aviation' | 'metric'; motion: boolean; borders: boolean; demo: boolean; realSun: boolean;
   recordings: Record<string, { callsign: string; from?: string; to?: string; points: TrackPoint[] }>;
 };
-const initial: State = { trips: [], following: [], airports: ['KUL', 'LHR', 'DXB', 'HND', 'JFK'], units: 'aviation', motion: true, borders: true, demo: false, realSun: false, recordings: {} };
+const initial: State = { me: {}, trips: [], following: [], airports: ['KUL', 'LHR', 'DXB', 'HND', 'JFK'], units: 'aviation', motion: true, borders: true, demo: false, realSun: false, recordings: {} };
 const KEY = 'velora:v1';
 let state = initial, loaded = false;
 const listeners = new Set<() => void>();

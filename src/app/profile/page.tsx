@@ -1,5 +1,7 @@
 'use client';
 import Link from 'next/link';
+import Avatar from '@/components/Avatar';
+import { useAccount } from '@/lib/client/account';
 import Shell from '@/components/Shell';
 import { api, usePoll } from '@/lib/client/hooks';
 import { update, useStore } from '@/lib/client/store';
@@ -14,11 +16,19 @@ function Toggle({ label, hint, on, set }: { label: string; hint: string; on: boo
 }
 export default function Page() {
   const s = useStore();
+  const { ready, user } = useAccount();
   const h = usePoll<{ opensky: boolean; schedules: boolean }>('h', sig => api('/api/health', sig), 0);
   return (
     <Shell eyebrow="" title="Profile">
       <div className="max-w-2xl">
-        <Link href="/account" className="row justify-between text-sm"><b>Account</b><span className="text-mist">Sign in or create one →</span></Link>
+        <Link href="/account" className="glass mb-4 flex items-center gap-4 rounded-2xl p-4">
+          <Avatar src={user ? s.me.avatar : undefined} name={user ? s.me.name || user.email : ''} className="size-14 text-xl" />
+          <span className="min-w-0 flex-1">
+            <b className="block truncate">{user ? s.me.name || 'My account' : ready ? 'Sign in or create an account' : 'Account'}</b>
+            <span className="block truncate text-xs text-mist">{user ? user.email : 'Keep your flights on every device'}</span>
+          </span>
+          <span className="shrink-0 text-sm text-mist">{user ? 'My account →' : '→'}</span>
+        </Link>
         <Toggle label="Metric units" hint="Metres, km/h and kilometres" on={s.units === 'metric'} set={v => update(() => ({ units: v ? 'metric' : 'aviation' }))} />
         <Toggle label="Cinematic motion" hint="Camera drift, sway and globe rotation" on={s.motion} set={v => update(() => ({ motion: v }))} />
         <Toggle label="Real sunlight on flight view" hint="Off keeps the cinematic dusk; on lights the Earth for the actual time" on={s.realSun} set={v => update(() => ({ realSun: v }))} />

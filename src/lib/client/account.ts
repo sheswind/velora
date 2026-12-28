@@ -6,7 +6,7 @@ import { getState, subscribe, update, type State } from './store';
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL, key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 export const supabase: SupabaseClient | null = url && key ? createClient(url, key) : null;
 
-type Saved = Pick<State, 'trips' | 'following' | 'airports'>;
+type Saved = Pick<State, 'me' | 'trips' | 'following' | 'airports'>;
 type Status = { ready: boolean; user: User | null; sync: 'idle' | 'saving' | 'saved' | 'error' };
 let status: Status = { ready: !supabase, user: null, sync: 'idle' };
 const server: Status = { ready: false, user: null, sync: 'idle' };
@@ -19,7 +19,7 @@ const META = 'velora:sync';
 const meta = (): { uid?: string; dirty?: boolean } => { try { return JSON.parse(localStorage.getItem(META) ?? '{}'); } catch { return {}; } };
 const setMeta = (m: { uid?: string; dirty?: boolean }) => { try { localStorage.setItem(META, JSON.stringify(m)); } catch { /* blocked */ } };
 
-const pick = (): Saved => { const { trips, following, airports } = getState(); return { trips, following, airports }; };
+const pick = (): Saved => { const { me, trips, following, airports } = getState(); return { me, trips, following, airports }; };
 const unique = <T,>(list: T[], by: (x: T) => string) => [...new Map(list.map(x => [by(x), x])).values()];
 let last = '', timer: ReturnType<typeof setTimeout> | undefined, loadedFor = '';
 
@@ -43,8 +43,9 @@ async function pull(user: User) {
   const remote = row?.data as Saved | undefined, local = pick(), m = meta();
   let next: Saved | null = null;
   if (m.uid === user.id && m.dirty) next = local;            // offline edits on this device win
-  else if (m.uid) next = { trips: [], following: [], airports: [], ...remote }; // the account is the truth
+  else if (m.uid) next = { me: {}, trips: [], following: [], airports: [], ...remote }; // the account is the truth
   else next = {                                               // first sign-in here: keep both
+    me: { ...local.me, ...remote?.me },
     trips: unique([...(remote?.trips ?? []), ...local.trips], t => `${t.date}|${t.from.iata}|${t.to.iata}|${t.flight}`).sort((a, b) => b.date.localeCompare(a.date)),
     following: unique([...(remote?.following ?? []), ...local.following], f => f.hex),
     airports: [...new Set([...(remote?.airports ?? []), ...local.airports])],
@@ -77,7 +78,7 @@ export function startSync() {
 function forget() {
   loadedFor = ''; clearTimeout(timer);
   try { localStorage.removeItem(META); } catch { /* blocked */ }
-  update(() => ({ trips: [], following: [], airports: [], recordings: {} }));
+  update(() => ({ me: {}, trips: [], following: [], airports: [], recordings: {} }));
 }
 /** Uploads anything outstanding, then removes the account's data from this device. */
 export async function signOut() {
